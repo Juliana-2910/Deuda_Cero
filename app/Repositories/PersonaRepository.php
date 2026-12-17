@@ -2,15 +2,16 @@
 
 namespace App\Repositories;
 use App\Models\Persona;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Collection;
 
 
 class PersonaRepository
 {
     // Listar todas las personas
-    public function obtenerTodas(): Collection
+    public function obtenerTodas(): LengthAwarePaginator
     {
-        return Persona::orderBy('nombre')->get();
+        return Persona::orderBy('id','asc')->paginate(8);
     }
 
     // Buscar una persona por su ID

@@ -16,7 +16,7 @@ class PersonaService
     }
 
     // Listar personas
-    public function obtenerTodas(): Collection
+    public function obtenerTodas()
     {
         return $this->personaRepository->obtenerTodas();
     }
